@@ -71,10 +71,10 @@ const TRACK_WIDTH = (CARD_WIDTH + CARD_GAP) * testimonials.length;
 
 const TestimonialCard: React.FC<{ t: Testimonial }> = ({ t }) => (
   <div
-    className="flex-shrink-0 bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgba(6,17,11,0.16)] hover:shadow-[0_12px_40px_rgba(116,195,73,0.22)] border border-[#0f291b]/10 hover:-translate-y-2 transition-all duration-300 cursor-grab active:cursor-grabbing relative overflow-hidden group"
+    className="flex-shrink-0 bg-[#f8fcf6] p-8 rounded-3xl shadow-[0_8px_28px_rgba(15,41,27,0.06)] hover:shadow-[0_14px_36px_rgba(69,150,33,0.14)] border border-[#0f291b]/10 hover:border-[#74c349]/55 hover:-translate-y-2 transition-all duration-300 cursor-grab active:cursor-grabbing relative overflow-hidden group"
     style={{ width: CARD_WIDTH }}
   >
-    <div className="absolute inset-0 bg-gradient-to-br from-[#74c349]/0 to-[#74c349]/[0.06] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+    <div className="absolute inset-0 bg-gradient-to-br from-white/70 to-[#74c349]/[0.05] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
     <div className="relative z-10">
       <div className="flex gap-1 mb-5">
@@ -82,7 +82,7 @@ const TestimonialCard: React.FC<{ t: Testimonial }> = ({ t }) => (
           <Star key={s} size={17} className="fill-[#74c349] text-[#74c349]" />
         ))}
       </div>
-      <p className="text-[#0f291b]/85 italic mb-8 leading-relaxed text-[15px] min-h-[96px]">
+      <p className="text-[#0f291b]/80 italic mb-8 leading-relaxed text-[15px] min-h-[96px]">
         &ldquo;{t.content}&rdquo;
       </p>
       <div className="flex items-center gap-4">
@@ -104,9 +104,8 @@ const TestimonialCard: React.FC<{ t: Testimonial }> = ({ t }) => (
 
 export default function TestimonialsSection() {
   return (
-    <section id="iskustva" className="py-24 bg-[#0f291b] overflow-hidden relative">
+    <section id="iskustva" className="py-24 bg-white overflow-hidden relative">
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#74c349]/35 to-transparent" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#74c349]/8 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
@@ -115,7 +114,7 @@ export default function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-[#74c349] uppercase tracking-widest text-[11px] font-bold mb-4"
+            className="text-[#459621] uppercase tracking-widest text-[11px] font-bold mb-4"
           >
             ISKUSTVA PACIJENATA
           </motion.p>
@@ -124,7 +123,7 @@ export default function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-white font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight"
+            className="text-[#0f291b] font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight"
           >
             Priče Koje Inspirišu
           </motion.h2>
@@ -133,7 +132,7 @@ export default function TestimonialsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-6 text-white/65 text-lg max-w-2xl mx-auto"
+            className="mt-6 text-[#0f291b]/65 text-lg max-w-2xl mx-auto"
           >
             Poverenje naših pacijenata iz Zrenjanina i okoline naša je najveća preporuka. Vaš zdrav osmeh nas pokreće svakog dana.
           </motion.p>
@@ -141,8 +140,8 @@ export default function TestimonialsSection() {
       </div>
 
       <div className="relative w-full py-4">
-        <div className="absolute left-0 top-0 h-full w-24 md:w-32 bg-gradient-to-r from-[#0f291b] to-transparent z-20 pointer-events-none" />
-        <div className="absolute right-0 top-0 h-full w-24 md:w-32 bg-gradient-to-l from-[#0f291b] to-transparent z-20 pointer-events-none" />
+        <div className="absolute left-0 top-0 h-full w-20 md:w-32 bg-gradient-to-r from-white to-transparent z-20 pointer-events-none" />
+        <div className="absolute right-0 top-0 h-full w-20 md:w-32 bg-gradient-to-l from-white to-transparent z-20 pointer-events-none" />
 
         <motion.div
           className="flex"

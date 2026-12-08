@@ -20,7 +20,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full overflow-hidden flex flex-col"
+      className="relative min-h-screen w-full overflow-hidden flex flex-col bg-white"
     >
       {/* ─── BACKGROUND IMAGE ─────────────────────────────────── */}
       <div className="absolute inset-0 z-0">
@@ -34,21 +34,21 @@ export default function HeroSection() {
           sizes="100vw"
         />
 
-        {/* Deep botanical forest left-to-right gradient */}
+        {/* Crisp white frosted left-to-right gradient revealing clinic photo on the right */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(105deg, rgba(6,17,11,0.95) 0%, rgba(9,24,16,0.88) 44%, rgba(11,30,20,0.48) 72%, rgba(6,17,11,0.18) 100%)",
+              "linear-gradient(105deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 44%, rgba(255,255,255,0.48) 72%, rgba(255,255,255,0.08) 100%)",
           }}
         />
 
-        {/* Subtle bottom vignette */}
+        {/* Soft bottom white fade */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to top, rgba(6,17,11,0.72) 0%, transparent 42%)",
+              "linear-gradient(to top, rgba(255,255,255,0.85) 0%, transparent 32%)",
           }}
         />
       </div>
@@ -56,17 +56,17 @@ export default function HeroSection() {
       {/* ─── NAVBAR ───────────────────────────────────────────── */}
       <nav className="relative z-30 flex items-center justify-between px-6 md:px-14 lg:px-20 pt-7">
         <Link href="/" aria-label="S Dental Plus početna">
-          <Logo className="animate-fade-in delay-100" />
+          <Logo variant="light" className="animate-fade-in delay-100" />
         </Link>
 
         {/* Nav links – desktop */}
-        <div className="hidden lg:flex items-center gap-9 animate-fade-in delay-200">
+        <div className="hidden lg:flex items-center gap-9 animate-fade-in delay-200 px-6 py-2.5 rounded-full bg-white/80 backdrop-blur-md border border-[#0f291b]/10 shadow-sm">
           {NAV_ITEMS.map((item) =>
             item.isRoute ? (
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-white/75 hover:text-[#74c349] text-sm font-medium tracking-widest uppercase transition-colors duration-300"
+                className="text-[#0f291b]/80 hover:text-[#459621] text-xs font-bold tracking-widest uppercase transition-colors duration-300"
               >
                 {item.label}
               </Link>
@@ -74,7 +74,7 @@ export default function HeroSection() {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-white/75 hover:text-[#74c349] text-sm font-medium tracking-widest uppercase transition-colors duration-300"
+                className="text-[#0f291b]/80 hover:text-[#459621] text-xs font-bold tracking-widest uppercase transition-colors duration-300"
               >
                 {item.label}
               </a>
@@ -86,10 +86,10 @@ export default function HeroSection() {
         <div className="flex items-center gap-3">
           <a
             href="tel:+381652105577"
-            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 text-white text-sm font-medium tracking-wide hover:border-[#74c349] hover:text-[#74c349] transition-all duration-300 animate-fade-in delay-300"
+            className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-[#0f291b]/15 text-[#0f291b] text-sm font-semibold tracking-wide hover:border-[#459621] hover:text-[#459621] shadow-sm transition-all duration-300 animate-fade-in delay-300"
           >
             <svg
-              className="w-4 h-4"
+              className="w-4 h-4 text-[#459621]"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -107,7 +107,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden w-10 h-10 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-white hover:border-[#74c349] transition-colors"
+            className="lg:hidden w-10 h-10 rounded-full border border-[#0f291b]/15 bg-white/90 flex items-center justify-center text-[#0f291b] hover:border-[#459621] shadow-sm transition-colors"
             aria-label={mobileMenuOpen ? "Zatvori meni" : "Otvori meni"}
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -117,14 +117,14 @@ export default function HeroSection() {
 
       {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden relative z-30 mx-6 mt-4 rounded-2xl bg-[#091810]/95 backdrop-blur-xl border border-white/15 p-5 flex flex-col gap-3 shadow-2xl">
+        <div className="lg:hidden relative z-30 mx-6 mt-4 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#0f291b]/10 p-5 flex flex-col gap-3 shadow-2xl">
           {NAV_ITEMS.map((item) =>
             item.isRoute ? (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/85 hover:text-[#74c349] text-sm font-semibold tracking-widest uppercase py-2 border-b border-white/5 last:border-b-0"
+                className="text-[#0f291b]/85 hover:text-[#459621] text-sm font-semibold tracking-widest uppercase py-2 border-b border-[#0f291b]/8 last:border-b-0"
               >
                 {item.label}
               </Link>
@@ -133,7 +133,7 @@ export default function HeroSection() {
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="text-white/85 hover:text-[#74c349] text-sm font-semibold tracking-widest uppercase py-2 border-b border-white/5 last:border-b-0"
+                className="text-[#0f291b]/85 hover:text-[#459621] text-sm font-semibold tracking-widest uppercase py-2 border-b border-[#0f291b]/8 last:border-b-0"
               >
                 {item.label}
               </a>
@@ -145,16 +145,16 @@ export default function HeroSection() {
       {/* ─── MAIN CONTENT ─────────────────────────────────────── */}
       <div className="relative z-10 flex-1 flex items-center">
         <div className="w-full px-6 md:px-14 lg:px-20 py-14 md:py-0">
-          <div className="max-w-[780px]">
+          <div className="max-w-[760px]">
             {/* Kicker / Badge */}
-            <div className="animate-fade-in-up delay-200 mb-6 inline-flex items-center gap-3">
+            <div className="animate-fade-in-up delay-200 mb-6 inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#74c349]/12 border border-[#459621]/20">
               <span
-                className="inline-block w-8 h-px"
-                style={{ background: "#74c349" }}
+                className="inline-block w-2 h-2 rounded-full"
+                style={{ background: "#459621" }}
               />
               <span
-                className="text-xs font-semibold tracking-[0.22em] uppercase"
-                style={{ color: "#74c349" }}
+                className="text-xs font-bold tracking-[0.2em] uppercase"
+                style={{ color: "#459621" }}
               >
                 Stomatološka ordinacija · Zrenjanin
               </span>
@@ -162,15 +162,15 @@ export default function HeroSection() {
 
             {/* Main H1 Headline */}
             <h1
-              className="animate-fade-in-up delay-300 text-white font-black uppercase leading-none tracking-tight mb-6"
+              className="animate-fade-in-up delay-300 text-[#0f291b] font-black uppercase leading-none tracking-tight mb-6"
               style={{
-                fontSize: "clamp(3.2rem, 8.8vw, 7.6rem)",
+                fontSize: "clamp(3.2rem, 8.8vw, 7.4rem)",
                 lineHeight: "0.94",
                 letterSpacing: "-0.02em",
               }}
             >
               <span className="block">Zdrav</span>
-              <span className="block" style={{ color: "#74c349" }}>
+              <span className="block" style={{ color: "#459621" }}>
                 osmeh.
               </span>
               <span className="block">Bez bola</span>
@@ -179,21 +179,21 @@ export default function HeroSection() {
 
             {/* Divider line */}
             <div
-              className="animate-fade-in-up delay-400 mb-7 h-px w-24"
-              style={{ background: "rgba(255,255,255,0.22)" }}
+              className="animate-fade-in-up delay-400 mb-7 h-0.5 w-20 rounded-full"
+              style={{ background: "#74c349" }}
             />
 
             {/* Sub-headline */}
             <p
-              className="animate-fade-in-up delay-500 text-white/75 font-light leading-relaxed mb-10 max-w-[540px]"
+              className="animate-fade-in-up delay-500 text-[#0f291b]/75 font-normal leading-relaxed mb-10 max-w-[540px]"
               style={{ fontSize: "clamp(0.95rem, 1.55vw, 1.15rem)" }}
             >
               Naš pristup savremenoj stomatologiji zasniva se na{" "}
-              <span className="text-white font-semibold">
+              <span className="text-[#0f291b] font-semibold">
                 potpuno bezbolnom tretmanu
               </span>
               , najkvalitetnijim materijalima i želji da kod nas dobijete više.{" "}
-              <span style={{ color: "#9ae06c" }} className="font-semibold">
+              <span style={{ color: "#459621" }} className="font-semibold">
                 Stomatološki pregledi i konsultacije su besplatni.
               </span>
             </p>
@@ -203,8 +203,8 @@ export default function HeroSection() {
               <a
                 id="cta-zakazi"
                 href="#kontakt"
-                className="btn-glow group relative inline-flex items-center gap-3 rounded-full px-8 py-4 font-bold text-sm tracking-widest uppercase text-[#06110b] overflow-hidden transition-transform duration-300 hover:scale-105 active:scale-95"
-                style={{ background: "linear-gradient(135deg, #74c349, #9ae06c)" }}
+                className="btn-glow group relative inline-flex items-center gap-3 rounded-full px-8 py-4 font-bold text-sm tracking-widest uppercase text-white overflow-hidden transition-transform duration-300 hover:scale-105 active:scale-95 shadow-[0_10px_28px_rgba(69,150,33,0.3)]"
+                style={{ background: "linear-gradient(135deg, #459621, #74c349)" }}
               >
                 <span className="relative z-10">Zakažite Besplatan Pregled</span>
                 <svg
@@ -232,11 +232,11 @@ export default function HeroSection() {
               </a>
 
               {/* Location & Hours */}
-              <div className="flex flex-col gap-1.5">
-                <div className="flex items-center gap-2 text-white/75 text-xs font-medium tracking-wide">
+              <div className="flex flex-col gap-1.5 bg-white/80 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-[#0f291b]/10">
+                <div className="flex items-center gap-2 text-[#0f291b]/80 text-xs font-semibold tracking-wide">
                   <svg
                     className="w-3.5 h-3.5 flex-shrink-0"
-                    style={{ color: "#74c349" }}
+                    style={{ color: "#459621" }}
                     fill="currentColor"
                     viewBox="0 0 24 24"
                   >
@@ -244,10 +244,10 @@ export default function HeroSection() {
                   </svg>
                   Jug Bogdana 14, 23000 Zrenjanin
                 </div>
-                <div className="flex items-center gap-2 text-white/75 text-xs font-medium tracking-wide">
+                <div className="flex items-center gap-2 text-[#0f291b]/70 text-xs font-medium tracking-wide">
                   <svg
                     className="w-3.5 h-3.5 flex-shrink-0"
-                    style={{ color: "#74c349" }}
+                    style={{ color: "#459621" }}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -274,11 +274,11 @@ export default function HeroSection() {
                 <div key={label} className="flex flex-col">
                   <span
                     className="text-2xl font-black leading-none"
-                    style={{ color: "#74c349" }}
+                    style={{ color: "#459621" }}
                   >
                     {num}
                   </span>
-                  <span className="text-white/55 text-xs font-medium tracking-widest uppercase mt-1">
+                  <span className="text-[#0f291b]/60 text-xs font-semibold tracking-widest uppercase mt-1">
                     {label}
                   </span>
                 </div>
@@ -291,13 +291,13 @@ export default function HeroSection() {
       {/* ─── SCROLL INDICATOR ─────────────────────────────────── */}
       <div className="relative z-10 flex justify-start px-6 md:px-14 lg:px-20 pb-10 animate-fade-in delay-800">
         <div className="flex flex-col items-center gap-2">
-          <span className="text-white/35 text-[10px] tracking-[0.3em] uppercase rotate-90 origin-center mb-3">
+          <span className="text-[#0f291b]/45 text-[10px] font-semibold tracking-[0.3em] uppercase rotate-90 origin-center mb-3">
             Scroll
           </span>
           <div
-            className="w-px h-12 opacity-40"
+            className="w-px h-12 opacity-60"
             style={{
-              background: "linear-gradient(to bottom, #74c349, transparent)",
+              background: "linear-gradient(to bottom, #459621, transparent)",
             }}
           />
         </div>

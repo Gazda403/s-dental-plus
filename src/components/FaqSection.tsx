@@ -40,14 +40,8 @@ export default function FaqSection() {
   };
 
   return (
-    <section id="saveti" className="py-24 bg-[#0f291b] relative overflow-hidden">
-      <div className="flex flex-col gap-1 w-full pb-16">
-        <div className="w-full h-[1px] bg-[#74c349]/20" />
-        <div className="w-full h-[1px] bg-[#74c349]/10" />
-        <div className="w-full h-[1px] bg-[#74c349]/20" />
-      </div>
-
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[500px] bg-[#74c349]/[0.04] blur-[120px] rounded-full pointer-events-none" />
+    <section id="saveti" className="py-24 bg-[#f5faf2] relative overflow-hidden">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#74c349]/35 to-transparent" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
@@ -56,7 +50,7 @@ export default function FaqSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-[#74c349] uppercase tracking-widest text-[11px] font-bold mb-4"
+            className="text-[#459621] uppercase tracking-widest text-[11px] font-bold mb-4"
           >
             SAVETI I ČESTA PITANJA
           </motion.p>
@@ -65,7 +59,7 @@ export default function FaqSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-white font-bold text-4xl md:text-5xl tracking-tight"
+            className="text-[#0f291b] font-bold text-4xl md:text-5xl tracking-tight"
           >
             Rešavamo Vaše Nedoumice
           </motion.h2>
@@ -81,10 +75,10 @@ export default function FaqSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                className={`rounded-2xl border transition-all duration-300 overflow-hidden bg-white ${
                   isActive
-                    ? "bg-white/[0.06] border-[#74c349]/40 shadow-[0_8px_30px_rgba(116,195,73,0.08)]"
-                    : "bg-transparent border-white/10 hover:border-white/20 hover:bg-white/[0.03]"
+                    ? "border-[#74c349]/60 shadow-[0_10px_30px_rgba(69,150,33,0.1)]"
+                    : "border-[#0f291b]/10 hover:border-[#74c349]/35 shadow-sm"
                 }`}
               >
                 <button
@@ -93,20 +87,20 @@ export default function FaqSection() {
                 >
                   <span
                     className={`text-lg md:text-xl font-semibold pr-8 transition-colors duration-300 ${
-                      isActive ? "text-[#74c349]" : "text-white"
+                      isActive ? "text-[#459621]" : "text-[#0f291b]"
                     }`}
                   >
                     {faq.question}
                   </span>
                   <div
                     className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
-                      isActive ? "bg-[#74c349]/15" : "bg-white/5"
+                      isActive ? "bg-[#74c349]/15" : "bg-[#0f291b]/5"
                     }`}
                   >
                     <ChevronDown
                       size={20}
                       className={`transition-transform duration-400 ease-in-out ${
-                        isActive ? "rotate-180 text-[#74c349]" : "text-white/60"
+                        isActive ? "rotate-180 text-[#459621]" : "text-[#0f291b]/60"
                       }`}
                     />
                   </div>
@@ -120,7 +114,7 @@ export default function FaqSection() {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.4, ease: [0.04, 0.62, 0.23, 0.98] }}
                     >
-                      <div className="px-6 md:px-8 pb-8 text-white/70 text-base md:text-lg leading-relaxed">
+                      <div className="px-6 md:px-8 pb-8 text-[#0f291b]/70 text-base md:text-lg leading-relaxed">
                         {faq.answer}
                       </div>
                     </motion.div>
