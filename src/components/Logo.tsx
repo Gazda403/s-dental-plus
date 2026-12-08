@@ -1,28 +1,42 @@
 import React from "react";
-import Image from "next/image";
 
 export default function Logo({ className = "" }: { className?: string }) {
   return (
     <div className={`flex items-center gap-3.5 select-none ${className}`}>
-      {/* Golden Tooth Icon Image with Screen blend-mode to render clean transparency */}
-      <div className="relative w-11 h-11 flex-shrink-0">
-        <Image
-          src="/images/logo-icon.png"
-          alt="Dental Plaza Logo Icon"
-          fill
-          className="object-contain mix-blend-screen brightness-110 contrast-110"
-          priority
-        />
+      {/* Custom SVG Monogram inspired by S Dental Plus clinic emblem */}
+      <div className="relative w-11 h-11 flex-shrink-0 flex items-center justify-center rounded-xl bg-[#74c349]/10 border border-[#74c349]/40 shadow-[0_0_20px_rgba(116,195,73,0.2)]">
+        <svg
+          viewBox="0 0 48 48"
+          className="w-8 h-8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d="M15.5 9C11.2 9 8 12.6 8 17.5C8 22.8 11.1 26.8 12.8 32.8C13.9 36.7 15.1 40 17.3 40C19.3 40 20.1 35.8 21.8 32.5C22.7 30.8 25.3 30.8 26.2 32.5C27.9 35.8 28.7 40 30.7 40C32.9 40 34.1 36.7 35.2 32.8C36.9 26.8 40 22.8 40 17.5C40 12.6 36.8 9 32.5 9C29.4 9 27.1 10.6 24 10.6C20.9 10.6 18.6 9 15.5 9Z"
+            stroke="#74c349"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M24 16.5V23.5M20.5 20H27.5"
+            stroke="#9ae06c"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+        </svg>
       </div>
 
       {/* Brand Text */}
       <div className="flex flex-col justify-center leading-none">
-        <div className="flex items-baseline gap-1 text-[22px] md:text-[24px] font-black uppercase tracking-wider">
-          <span className="text-white font-light tracking-[0.05em]">DENTAL</span>
-          <span className="text-[#c9a84c] tracking-[0.05em]">PLAZA</span>
+        <div className="flex items-baseline gap-1.5 text-[20px] md:text-[23px] font-black uppercase tracking-wider">
+          <span className="text-[#74c349]">S</span>
+          <span className="text-white font-light tracking-[0.06em]">DENTAL</span>
+          <span className="text-[#74c349] tracking-[0.05em]">PLUS</span>
         </div>
-        <span className="text-[7.5px] md:text-[8px] text-white/40 tracking-[0.16em] uppercase mt-1 font-semibold block whitespace-nowrap">
-          Centar za savremenu i estetsku stomatologiju
+        <span className="text-[8px] md:text-[8.5px] text-white/50 tracking-[0.18em] uppercase mt-1 font-semibold block whitespace-nowrap">
+          Specijalistička stomatološka ordinacija · Zrenjanin
         </span>
       </div>
     </div>

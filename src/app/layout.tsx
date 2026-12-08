@@ -10,15 +10,15 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Dental Plaza | Centar za Savremenu i Estetsku Stomatologiju",
+  title: "S Dental Plus | Specijalistička Stomatološka Ordinacija Zrenjanin",
   description:
-    "Dental Plaza – centar za savremenu i estetsku stomatologiju u Beogradu. Tim od 17 stalno zaposlenih stomatologa. Premium italijanski implanti od 390€.",
+    "S Dental Plus (Dr Siniša Drndarski i Dr Vladislava Grozdanov) – savremena i bezbolna stomatologija u Zrenjaninu, Jug Bogdana 14. Oralna hirurgija, implantologija, protetika, ortodoncija, parodontologija i dečija stomatologija. Besplatni pregledi i konsultacije.",
   keywords:
-    "stomatolog Beograd, estetska stomatologija, implanti, Dental Plaza, zubni lekar",
+    "S Dental Plus, S Dental Clinic Drndarski, stomatolog Zrenjanin, oralna hirurgija Zrenjanin, zubar Zrenjanin, Dr Siniša Drndarski, Dr Vladislava Grozdanov, bezbolna stomatologija",
   openGraph: {
-    title: "Dental Plaza | Ne stidi se. Pokaži zube.",
+    title: "S Dental Plus | Savremena i bezbolna stomatologija u Zrenjaninu",
     description:
-      "Premium stomatološki centar u Beogradu. Implanti, estetika, ortodoncija. Zakažite pregled danas.",
+      "Savremena stomatološka ordinacija u Zrenjaninu (Jug Bogdana 14). Besplatni pregledi i konsultacije. Zakažite termin kod Dr Siniše Drndarskog i Dr Vladislave Grozdanov.",
     type: "website",
     locale: "sr_RS",
   },

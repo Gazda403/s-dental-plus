@@ -1,81 +1,70 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 // ─────────────────────────────────────────────
-// DATA
+// DATA – S DENTAL PLUS SERVICES
 // ─────────────────────────────────────────────
 const SERVICES = [
   {
     id: 0,
     title: "Konzervativna stomatologija",
-    color: "#c9a84c",
+    color: "#74c349",
     description:
-      "Očuvanje prirodnih zuba uz pomoć modernih tehnika lečenja karijesa, endodoncije i restaurativnih procedura. Naši stomatolozi koriste najsavremenije materijale za dugotrajne i estetske rezultate.",
-    imageQuery: "dental-filling",
+      "Restauracija oštećenih zuba uzrokovanih karijesom ili prelomom izradom savremenih kompozitnih ispuna, profilaktične mere, poliranje zuba i edukacija za dugoročno očuvanje prirodnih zuba.",
+    image: "/images/clinic/01.jpg",
   },
   {
     id: 1,
     title: "Oralna hirurgija i implantologija",
-    color: "#7eb8f7",
+    color: "#34d399",
     description:
-      "Premium italijanski implanti koji trajno zamenjuju izgubljene zube. Uz minimalnu invazivnost i savremenu tehnologiju, obezbedite sebi savršen osmeh koji traje ceo život.",
-    imageQuery: "dental-implant",
+      "Specijalističko uklanjanje granuloma, cista, zaostalih korenova i prelomljenih zuba, kao i savremena ugradnja zubnih implantata — potpuno bezbolno i uz maksimalnu sigurnost.",
+    image: "/images/clinic/08.jpg",
   },
   {
     id: 2,
-    title: "Fiksna protetika",
-    color: "#e8c97a",
+    title: "Stomatološka protetika",
+    color: "#9ae06c",
     description:
-      "Krunice, mostovi i veneeri od najkvalitetnijih keramičkih materijala. Ručno izrađeni u saradnji sa ekspertskim laboratorijama za prirodan i dugotrajan estetski izgled.",
-    imageQuery: "dental-crown",
+      "Izrada vrhunskih protetskih nadoknada — keramičkih krunica, mostova i savremenih proteza — u cilju potpune funkcionalne i estetske restauracije vašeg osmeha.",
+    image: "/images/clinic/09.jpg",
   },
   {
     id: 3,
     title: "Estetska stomatologija",
-    color: "#f7a1c4",
+    color: "#86efac",
     description:
-      "Izbeljivanje zuba, kompozitni veneeri i osmeh koji menjate za uvek. Precizno projektovani estetski tretmani koji poštuju prirodnu strukturu vašeg lica i karaktera osmeha.",
-    imageQuery: "teeth-whitening",
+      "Bezbedno beljenje zuba, estetske kompozitne nadogradnje i završno poliranje uz najkvalitetnije materijale koji poštuju prirodnu boju i harmoniju vašeg lica.",
+    image: "/images/clinic/05.jpg",
   },
   {
     id: 4,
-    title: "Mobilna protetika",
-    color: "#a1f7c8",
+    title: "Ortodoncija",
+    color: "#a3e635",
     description:
-      "Savremene totalne i parcijalne proteze od biokompatibilnih materijala. Udobne, estetski prihvatljive i funkcionalne – povratite poverenje u svakodnevnom životu.",
-    imageQuery: "dental-dentures",
+      "Terapijska korekcija nepravilnosti položaja zuba i vilica korišćenjem savremenih pokretnih i fiksnih ortodontskih aparata za decu i odrasle.",
+    image: "/images/clinic/14.jpg",
   },
   {
     id: 5,
-    title: "Dečja i preventivna stomatologija",
-    color: "#ffa570",
+    title: "Dečija i preventivna stomatologija",
+    color: "#5eead4",
     description:
-      "Brigu o oralnom zdravlju počinjemo od najranijeg uzrasta. Opušteno, bezbolno i uz osmeh – vaša deca zavoleti posetu stomatologu uz naš tim koji razume decu.",
-    imageQuery: "children-dentist",
+      "Briga o zubima mališana od prvog mlečnog zuba. Uz mnogo strpljenja, iskustva i saradnju sa roditeljima otklanjamo dečiji strah i gradimo zdrave navike za ceo život.",
+    image: "/images/clinic/02.jpg",
   },
   {
     id: 6,
-    title: "Dentalni rendgen",
-    color: "#b0a1f7",
+    title: "Parodontologija",
+    color: "#bef264",
     description:
-      "Digitalna ortopantomografija i 3D CBCT snimci za preciznu dijagnostiku. Najmanji mogući rentgenski zrak, maksimalna preciznost – temelj svakog uspešnog lečenja.",
-    imageQuery: "dental-xray",
+      "Ciljane terapijske procedure u lečenju obolelog potpornog aparata zuba (desni, kost, zubni cement) radi sprečavanja parodontopatije i očuvanja stabilnosti zuba.",
+    image: "/images/clinic/12.jpg",
   },
 ];
-
-// Unsplash photo IDs per service (curated, real photos)
-const PHOTO_IDS: Record<string, string> = {
-  "dental-filling": "photo-1606811971618-4486d14f3f99",
-  "dental-implant": "photo-1588776814546-1ffbb172d936",
-  "dental-crown": "photo-1559757175-5700dde675bc",
-  "teeth-whitening": "photo-1606811971618-4486d14f3f99",
-  "dental-dentures": "photo-1559757148-5c350d0d3c56",
-  "children-dentist": "photo-1629909615184-74f495363b67",
-  "dental-xray": "photo-1576091160399-112ba8d25d1d",
-};
 
 // ─────────────────────────────────────────────
 // ORBITAL POSITION CALCULATOR
@@ -86,7 +75,6 @@ function getOrbitPosition(
   rx: number,
   ry: number
 ) {
-  // Offset so first item starts at top-left area, not top
   const angleOffset = -Math.PI / 2 - Math.PI / total;
   const angle = angleOffset + (index * 2 * Math.PI) / total;
   return {
@@ -144,19 +132,18 @@ function OrbitCard({
         className="relative overflow-hidden rounded-2xl px-6 py-5 w-[300px] select-none"
         style={{
           background: isActive
-            ? `linear-gradient(135deg, ${service.color}22 0%, ${service.color}11 100%)`
+            ? `linear-gradient(135deg, ${service.color}24 0%, ${service.color}10 100%)`
             : "rgba(255,255,255,0.05)",
           backdropFilter: "blur(16px)",
           WebkitBackdropFilter: "blur(16px)",
           border: isActive
-            ? `1px solid ${service.color}60`
+            ? `1px solid ${service.color}65`
             : "1px solid rgba(255,255,255,0.12)",
           boxShadow: isActive
-            ? `0 0 30px ${service.color}30, 0 4px 24px rgba(0,0,0,0.4)`
-            : "0 4px 16px rgba(0,0,0,0.3)",
+            ? `0 0 30px ${service.color}30, 0 4px 24px rgba(0,0,0,0.45)`
+            : "0 4px 16px rgba(0,0,0,0.35)",
         }}
       >
-        {/* Glow line at top */}
         {isActive && (
           <div
             className="absolute inset-x-0 top-0 h-px"
@@ -169,13 +156,12 @@ function OrbitCard({
         <div className="text-center w-full py-1">
           <span
             className="text-base font-bold leading-snug"
-            style={{ color: isActive ? service.color : "rgba(255,255,255,0.9)" }}
+            style={{ color: isActive ? service.color : "rgba(255,255,255,0.92)" }}
           >
             {service.title}
           </span>
         </div>
 
-        {/* Active dot indicator */}
         <motion.div
           className="absolute right-3.5 top-3.5 w-2 h-2 rounded-full"
           animate={{ opacity: isActive ? 1 : 0, scale: isActive ? 1 : 0 }}
@@ -196,9 +182,6 @@ function ExpandedPanel({
   service: (typeof SERVICES)[0];
   onClose: () => void;
 }) {
-  const photoId = PHOTO_IDS[service.imageQuery] || PHOTO_IDS["dental-filling"];
-  const imgSrc = `https://images.unsplash.com/${photoId}?w=480&q=80&auto=format&fit=crop`;
-
   return (
     <motion.div
       key={service.id}
@@ -211,14 +194,13 @@ function ExpandedPanel({
       <div
         className="rounded-3xl overflow-hidden"
         style={{
-          background: "rgba(8,12,24,0.85)",
+          background: "rgba(9,24,16,0.92)",
           backdropFilter: "blur(28px)",
           WebkitBackdropFilter: "blur(28px)",
-          border: `1px solid ${service.color}30`,
+          border: `1px solid ${service.color}35`,
           boxShadow: `0 24px 64px rgba(0,0,0,0.6), 0 0 60px ${service.color}18`,
         }}
       >
-        {/* Top accent line */}
         <div
           className="h-0.5 w-full"
           style={{
@@ -227,25 +209,22 @@ function ExpandedPanel({
         />
 
         <div className="flex flex-col sm:flex-row">
-          {/* Image side */}
           <div className="relative sm:w-[220px] h-[160px] sm:h-auto flex-shrink-0">
             <Image
-              src={imgSrc}
+              src={service.image}
               alt={service.title}
               fill
               className="object-cover"
-              unoptimized
             />
-            {/* Overlay blend */}
             <div
               className="absolute inset-0"
               style={{
-                background: `linear-gradient(to right, transparent 60%, rgba(8,12,24,0.9) 100%)`,
+                background:
+                  "linear-gradient(to right, transparent 55%, rgba(9,24,16,0.94) 100%)",
               }}
             />
           </div>
 
-          {/* Text side */}
           <div className="flex flex-col justify-center px-7 py-6 flex-1 gap-3">
             <div className="flex items-center">
               <h3
@@ -255,7 +234,7 @@ function ExpandedPanel({
                 {service.title}
               </h3>
             </div>
-            <p className="text-white/70 text-sm leading-relaxed">
+            <p className="text-white/75 text-sm leading-relaxed">
               {service.description}
             </p>
             <div className="flex items-center gap-4 mt-2">
@@ -264,17 +243,17 @@ function ExpandedPanel({
                 className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-wider uppercase transition-all duration-300 hover:scale-105"
                 style={{
                   background: service.color,
-                  color: "#0a0c14",
+                  color: "#06110b",
                 }}
               >
-                Zakažite
+                Zakažite besplatan pregled
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
               <button
                 onClick={onClose}
-                className="text-white/40 hover:text-white/80 text-xs font-medium tracking-wider uppercase transition-colors"
+                className="text-white/45 hover:text-white/85 text-xs font-medium tracking-wider uppercase transition-colors"
               >
                 ✕ Zatvori
               </button>
@@ -290,8 +269,8 @@ function ExpandedPanel({
 // ORBIT LINES (decorative SVG)
 // ─────────────────────────────────────────────
 function OrbitRings({ activeColor }: { activeColor: string | null }) {
-  const baseGold = "#c9a84c";
-  const currentColor = activeColor || baseGold;
+  const baseGreen = "#74c349";
+  const currentColor = activeColor || baseGreen;
   const isGlowActive = activeColor !== null;
 
   return (
@@ -306,49 +285,45 @@ function OrbitRings({ activeColor }: { activeColor: string | null }) {
             offset="0%"
             animate={{
               stopColor: currentColor,
-              stopOpacity: isGlowActive ? 0.22 : 0.12,
+              stopOpacity: isGlowActive ? 0.22 : 0.14,
             }}
             transition={{ duration: 0.5 }}
           />
           <stop offset="100%" stopColor="transparent" stopOpacity="0" />
         </radialGradient>
       </defs>
-      {/* Outer ring */}
       <motion.ellipse
         cx="670" cy="450" rx="520" ry="320"
         fill="none"
         animate={{
-          stroke: isGlowActive ? currentColor : "rgba(255,255,255,0.03)",
+          stroke: isGlowActive ? currentColor : "rgba(255,255,255,0.04)",
           strokeWidth: isGlowActive ? 1.5 : 1,
           opacity: isGlowActive ? 0.5 : 1,
         }}
         transition={{ duration: 0.5 }}
         strokeDasharray="6 10"
       />
-      {/* Middle ring */}
       <motion.ellipse
         cx="670" cy="450" rx="390" ry="240"
         fill="none"
         animate={{
-          stroke: isGlowActive ? currentColor : "rgba(201,168,76,0.05)",
+          stroke: isGlowActive ? currentColor : "rgba(116,195,73,0.08)",
           strokeWidth: isGlowActive ? 1.5 : 1,
           opacity: isGlowActive ? 0.6 : 1,
         }}
         transition={{ duration: 0.5 }}
         strokeDasharray="3 8"
       />
-      {/* Inner ring */}
       <motion.ellipse
         cx="670" cy="450" rx="260" ry="160"
         fill="none"
         animate={{
-          stroke: isGlowActive ? currentColor : "rgba(255,255,255,0.05)",
+          stroke: isGlowActive ? currentColor : "rgba(255,255,255,0.06)",
           strokeWidth: isGlowActive ? 1.5 : 1,
           opacity: isGlowActive ? 0.7 : 1,
         }}
         transition={{ duration: 0.5 }}
       />
-      {/* Subtle glow center */}
       <circle cx="670" cy="450" r="220" fill="url(#ringGrad)" />
     </svg>
   );
@@ -374,7 +349,6 @@ function MobileList({
             layout
             onClick={() => setActiveId(isActive ? null : service.id)}
           >
-            {/* Card header */}
             <div
               className="rounded-2xl px-5 py-4 cursor-pointer"
               style={{
@@ -383,7 +357,7 @@ function MobileList({
                   : "rgba(255,255,255,0.05)",
                 backdropFilter: "blur(12px)",
                 border: isActive
-                  ? `1px solid ${service.color}50`
+                  ? `1px solid ${service.color}55`
                   : "1px solid rgba(255,255,255,0.1)",
               }}
             >
@@ -408,7 +382,6 @@ function MobileList({
               </div>
             </div>
 
-            {/* Expanded content */}
             <AnimatePresence>
               {isActive && (
                 <motion.div
@@ -421,22 +394,22 @@ function MobileList({
                   <div
                     className="mt-1 rounded-2xl p-5"
                     style={{
-                      background: "rgba(8,12,24,0.7)",
+                      background: "rgba(9,24,16,0.75)",
                       backdropFilter: "blur(16px)",
-                      border: `1px solid ${service.color}25`,
+                      border: `1px solid ${service.color}28`,
                     }}
                   >
                     <div
                       className="h-0.5 w-16 rounded-full mb-4"
                       style={{ background: service.color }}
                     />
-                    <p className="text-white/70 text-sm leading-relaxed mb-4">
+                    <p className="text-white/75 text-sm leading-relaxed mb-4">
                       {service.description}
                     </p>
                     <a
                       href="#kontakt"
                       className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-bold tracking-wider uppercase"
-                      style={{ background: service.color, color: "#0a0c14" }}
+                      style={{ background: service.color, color: "#06110b" }}
                     >
                       Zakažite pregled
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -465,7 +438,6 @@ export default function ServiceOrbit() {
     setActiveId((prev) => (prev === id ? null : id));
   };
 
-  // Responsive orbit radii
   const RX = 520;
   const RY = 320;
 
@@ -476,7 +448,7 @@ export default function ServiceOrbit() {
       id="usluge"
       className="relative w-full overflow-hidden"
       style={{
-        background: "linear-gradient(180deg, #080c18 0%, #0a0e1e 60%, #06080f 100%)",
+        background: "linear-gradient(180deg, #06110b 0%, #091810 55%, #06110b 100%)",
         minHeight: "100vh",
       }}
     >
@@ -484,19 +456,19 @@ export default function ServiceOrbit() {
       <div className="relative z-10 pt-16 pb-4 text-center px-6">
         <span
           className="inline-flex items-center gap-3 text-[10px] font-semibold tracking-[0.28em] uppercase mb-4"
-          style={{ color: "#c9a84c" }}
+          style={{ color: "#74c349" }}
         >
-          <span className="inline-block w-6 h-px bg-[#c9a84c]" />
+          <span className="inline-block w-6 h-px bg-[#74c349]" />
           Naše Usluge
-          <span className="inline-block w-6 h-px bg-[#c9a84c]" />
+          <span className="inline-block w-6 h-px bg-[#74c349]" />
         </span>
         <h2 className="text-white font-black text-3xl md:text-5xl uppercase leading-tight tracking-tight">
-          Sve što vaš osmeh
+          Sve za vaš osmeh
           <br />
-          <span style={{ color: "#c9a84c" }}>zaslužuje</span>
+          <span style={{ color: "#74c349" }}>na jednom mestu</span>
         </h2>
-        <p className="text-white/45 text-sm mt-3 max-w-md mx-auto leading-relaxed">
-          Kliknite na uslugu da saznate više o tretmanu
+        <p className="text-white/50 text-sm mt-3 max-w-md mx-auto leading-relaxed">
+          Kliknite na oblast stomatologije da saznate više o bezbolnom tretmanu
         </p>
       </div>
 
@@ -506,10 +478,8 @@ export default function ServiceOrbit() {
         className="hidden lg:block relative mx-auto z-10 scale-90 xl:scale-100 transition-all duration-300 origin-center"
         style={{ width: "1340px", height: "900px" }}
       >
-        {/* Decorative rings */}
         <OrbitRings activeColor={activeService?.color ?? null} />
 
-        {/* Center tooth image with glowing blend */}
         <div
           className="absolute pointer-events-none"
           style={{
@@ -521,16 +491,14 @@ export default function ServiceOrbit() {
             zIndex: 15,
           }}
         >
-          {/* Outer glow */}
           <div
             className="absolute inset-0 rounded-full blur-3xl scale-125 transition-colors duration-500"
             style={{
               background: activeService
                 ? `${activeService.color}33`
-                : "rgba(201,168,76,0.2)",
+                : "rgba(116,195,73,0.2)",
             }}
           />
-          {/* Tooth image masked to blend into background */}
           <motion.div
             className="relative w-full h-full"
             animate={{ y: [0, -8, 0] }}
@@ -538,11 +506,12 @@ export default function ServiceOrbit() {
             style={{
               maskImage: "radial-gradient(circle, black 40%, transparent 70%)",
               WebkitMaskImage: "-webkit-radial-gradient(circle, black 40%, transparent 70%)",
+              filter: "hue-rotate(-85deg) saturate(1.15)",
             }}
           >
             <Image
               src="/images/tooth-3d.jpeg"
-              alt="3D Zub – Dental Plaza"
+              alt="3D Zub – S Dental Plus Zrenjanin"
               fill
               className="object-cover"
               priority
@@ -550,7 +519,6 @@ export default function ServiceOrbit() {
           </motion.div>
         </div>
 
-        {/* Orbit cards */}
         {SERVICES.map((service, i) => {
           const pos = getOrbitPosition(i, SERVICES.length, RX, RY);
           return (
@@ -564,7 +532,6 @@ export default function ServiceOrbit() {
           );
         })}
 
-        {/* Expanded detail panel (bottom of section) */}
         <AnimatePresence mode="wait">
           {activeService && (
             <ExpandedPanel
@@ -578,12 +545,11 @@ export default function ServiceOrbit() {
 
       {/* ── MOBILE STACK LAYOUT ── */}
       <div className="lg:hidden mt-8 relative z-10">
-        {/* Mobile: tooth image at top */}
         <div className="flex justify-center mb-6">
-          <div className="relative" style={{ width: 470, height: 470 }}>
+          <div className="relative" style={{ width: 320, height: 320 }}>
             <div
               className="absolute inset-0 rounded-full blur-2xl scale-150"
-              style={{ background: "rgba(201,168,76,0.15)" }}
+              style={{ background: "rgba(116,195,73,0.16)" }}
             />
             <motion.div
               className="relative w-full h-full"
@@ -592,11 +558,12 @@ export default function ServiceOrbit() {
               style={{
                 maskImage: "radial-gradient(circle, black 40%, transparent 70%)",
                 WebkitMaskImage: "-webkit-radial-gradient(circle, black 40%, transparent 70%)",
+                filter: "hue-rotate(-85deg) saturate(1.15)",
               }}
             >
               <Image
                 src="/images/tooth-3d.jpeg"
-                alt="3D Zub – Dental Plaza"
+                alt="3D Zub – S Dental Plus Zrenjanin"
                 fill
                 className="object-cover"
                 priority
@@ -608,11 +575,10 @@ export default function ServiceOrbit() {
         <MobileList activeId={activeId} setActiveId={setActiveId} />
       </div>
 
-      {/* Bottom fade */}
       <div
         className="absolute bottom-0 inset-x-0 h-24 pointer-events-none"
         style={{
-          background: "linear-gradient(to top, #06080f, transparent)",
+          background: "linear-gradient(to top, #06110b, transparent)",
         }}
       />
     </section>

@@ -4,6 +4,7 @@ import ServiceOrbit from "@/components/ServiceOrbit";
 import BeforeAfterGallery from "@/components/BeforeAfterGallery";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import FaqSection from "@/components/FaqSection";
+import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <AboutSection />
       <TestimonialsSection />
       <FaqSection />
+      <ContactSection />
       <Footer />
     </main>
   );

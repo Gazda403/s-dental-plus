@@ -2,9 +2,11 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --color-gold: #c9a84c;
-  --color-gold-light: #e8c97a;
-  --color-gold-dark: #a67c32;
+  --color-brand: #74c349;
+  --color-brand-light: #9ae06c;
+  --color-brand-dark: #459621;
+  --color-forest: #0f291b;
+  --color-forest-deep: #091810;
 }
 
 /* Custom keyframe animations */
@@ -50,10 +52,10 @@
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 20px rgba(201, 168, 76, 0.4);
+    box-shadow: 0 0 20px rgba(116, 195, 73, 0.35);
   }
   50% {
-    box-shadow: 0 0 40px rgba(201, 168, 76, 0.8);
+    box-shadow: 0 0 40px rgba(116, 195, 73, 0.72);
   }
 }
 
